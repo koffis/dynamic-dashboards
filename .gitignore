@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated widget data — derived from private Gmail exports (real addresses,
+# sensitive topics). Keep local; regenerate per environment. Never commit.
+/app/data/widgets/
