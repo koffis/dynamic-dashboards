@@ -157,26 +157,27 @@ export function DomainBar() {
 }
 
 /* 8 — Treemap: domains by area */
+function TreemapContent(p: any) {
+  const { x, y, width, height, name, size, index } = p;
+  if (width <= 0 || height <= 0) return null;
+  const fill = RAMP[index % RAMP.length];
+  return (
+    <g>
+      <rect x={x} y={y} width={width} height={height} fill={fill} stroke="#141416" strokeWidth={2} />
+      {width > 54 && height > 26 && (
+        <text x={x + 7} y={y + 17} fill="#fff" fontSize={11} fontFamily="Inter" fontWeight="600">{name}</text>
+      )}
+      {width > 54 && height > 40 && (
+        <text x={x + 7} y={y + 32} fill="rgba(255,255,255,.7)" fontSize={10} fontFamily="JetBrains Mono">{size}</text>
+      )}
+    </g>
+  );
+}
+
 export function DomainTreemap() {
-  const Content = (p: any) => {
-    const { x, y, width, height, name, size, index } = p;
-    if (width <= 0 || height <= 0) return null;
-    const fill = RAMP[index % RAMP.length];
-    return (
-      <g>
-        <rect x={x} y={y} width={width} height={height} fill={fill} stroke="#141416" strokeWidth={2} />
-        {width > 54 && height > 26 && (
-          <text x={x + 7} y={y + 17} fill="#fff" fontSize={11} fontFamily="Inter" fontWeight="600">{name}</text>
-        )}
-        {width > 54 && height > 40 && (
-          <text x={x + 7} y={y + 32} fill="rgba(255,255,255,.7)" fontSize={10} fontFamily="JetBrains Mono">{size}</text>
-        )}
-      </g>
-    );
-  };
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <Treemap data={D.treemap} dataKey="size" nameKey="name" content={<Content />} isAnimationActive={false} />
+      <Treemap data={D.treemap} dataKey="size" nameKey="name" content={<TreemapContent />} isAnimationActive={false} />
     </ResponsiveContainer>
   );
 }
